@@ -193,7 +193,8 @@ HTML = r"""<!DOCTYPE html>
 header{text-align:center;padding:18px 0 6px}h1{font-size:clamp(1.7rem,5vw,2.6rem);margin:.2em 0;color:#4a3205}
 .sub{color:var(--muted);margin:.2em 0 1em}
 .art{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
-.art figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;width:150px}
+.art figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;width:198px;box-shadow:0 6px 18px rgba(90,60,0,.12)}
+.art img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px;display:block}
 .art figcaption{font-size:.78rem;color:var(--muted);text-align:center;margin-top:4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(90,60,0,.10)}
 label{display:block;font-weight:bold;margin:14px 0 6px}
@@ -223,11 +224,11 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:22px;lin
 <header>
 <h1>📜 Trivia del Libro de Mormón</h1>
 <p class="sub">150 preguntas en español · personajes, lugares, guerras, objetos y datos curiosos, cada una con su referencia.</p>
-<div class="art" aria-hidden="true">
-<figure><svg viewBox="0 0 120 80" width="100%"><rect x="25" y="14" width="70" height="52" rx="6" fill="#d4a017" stroke="#8a6108" stroke-width="3"/><path d="M35 28h50M35 40h50M35 52h34" stroke="#8a6108" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="20" r="4" fill="#8a6108"/><circle cx="30" cy="60" r="4" fill="#8a6108"/></svg><figcaption>Las planchas</figcaption></figure>
-<figure><svg viewBox="0 0 120 80" width="100%"><path d="M15 58h90l-12 14H30z" fill="#8b5a2b"/><rect x="57" y="14" width="5" height="44" fill="#6b4423"/><path d="M62 16l30 34H62z" fill="#fff7e0" stroke="#c9a227"/><path d="M57 20L34 50h23z" fill="#f3dfae" stroke="#c9a227"/><path d="M5 76q10-6 20 0t20 0 20 0 20 0 20 0" fill="none" stroke="#2e6f8e" stroke-width="3"/></svg><figcaption>El barco de Nefi</figcaption></figure>
-<figure><svg viewBox="0 0 120 80" width="100%"><path d="M60 74V44" stroke="#6b4423" stroke-width="6"/><circle cx="60" cy="30" r="22" fill="#2e7d32"/><circle cx="42" cy="40" r="13" fill="#43a047"/><circle cx="78" cy="40" r="13" fill="#43a047"/><circle cx="52" cy="24" r="3.5" fill="#fff"/><circle cx="68" cy="34" r="3.5" fill="#fff"/><circle cx="60" cy="44" r="3.5" fill="#fff"/></svg><figcaption>El árbol de la vida</figcaption></figure>
-<figure><svg viewBox="0 0 120 80" width="100%"><rect x="34" y="34" width="52" height="40" fill="#e8dcc0" stroke="#a98c4f" stroke-width="2"/><path d="M28 36L60 14l32 22z" fill="#b8860b"/><rect x="53" y="50" width="14" height="24" fill="#6b4423"/><rect x="40" y="44" width="8" height="10" fill="#fff7e0"/><rect x="72" y="44" width="8" height="10" fill="#fff7e0"/></svg><figcaption>El templo</figcaption></figure>
+<div class="art">
+<figure><img src="__IMG_PLANCHAS__" alt="Planchas de oro antiguas en un bosque"><figcaption>Las planchas</figcaption></figure>
+<figure><img src="__IMG_BARCO__" alt="Barco antiguo navegando hacia una costa verde"><figcaption>El barco de Nefi</figcaption></figure>
+<figure><img src="__IMG_ARBOL__" alt="Árbol luminoso con fruto blanco junto a un río"><figcaption>El árbol de la vida</figcaption></figure>
+<figure><img src="__IMG_TEMPLO__" alt="Templo antiguo con torre y tiendas en la plaza"><figcaption>El templo</figcaption></figure>
 </div>
 </header>
 
@@ -340,6 +341,9 @@ def main():
     (ROOT / "questions.json").write_text(
         json.dumps(questions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     html = HTML.replace("__DATA__", json.dumps(questions, ensure_ascii=False))
+    images = json.loads((ROOT / "images.json").read_text(encoding="utf-8"))
+    for key, placeholder in [("planchas","__IMG_PLANCHAS__"),("barco","__IMG_BARCO__"),("arbol","__IMG_ARBOL__"),("templo","__IMG_TEMPLO__")]:
+        html = html.replace(placeholder, images[key])
     (ROOT / "index.html").write_text(html, encoding="utf-8")
     print(f"OK: {len(questions)} preguntas -> index.html + questions.json")
 

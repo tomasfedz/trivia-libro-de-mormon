@@ -6,7 +6,7 @@ enseñanzas, historia del relato y datos curiosos — de 1 Nefi a Moroni.
 Cada pregunta trae 4 opciones, un dato explicativo breve y la referencia
 exacta (libro capítulo:versículo) para poder verificarla.
 
-**Link previsto:** https://tomasfedz.github.io/trivia-libro-de-mormon/
+**Jugala acá:** https://tomasfedz.github.io/trivia-libro-de-mormon/
 
 ## Cómo jugar
 
@@ -21,8 +21,11 @@ exacta (libro capítulo:versículo) para poder verificarla.
 ## Archivos
 
 - `index.html` — el sitio completo y autocontenido (CSS, JS e ilustraciones
-  SVG inline, sin dependencias externas). Funciona abriendo el archivo
-  directamente y en GitHub Pages.
+  realistas embebidas, sin dependencias externas). Funciona abriendo el
+  archivo directamente y en GitHub Pages.
+- `images.json` — las 4 ilustraciones (planchas, barco de Nefi, árbol de la
+  vida y templo) como data URI; son ilustraciones originales generadas para
+  este proyecto, no imágenes del sitio de la Iglesia.
 - `questions.json` — el banco completo de las 150 preguntas (la misma data
   que usa el `index.html`).
 - `build.py` — genera `index.html` y `questions.json` desde una única fuente
